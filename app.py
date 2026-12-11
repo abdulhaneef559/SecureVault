@@ -13,9 +13,10 @@ app.config.from_object(Config)
 
 db.init_app(app)
 
-fernet_key = os.getenv("FERNET_KEY")
+fernet_key = os.environ.get("FERNET_KEY")
+
 if not fernet_key:
-    raise RuntimeError("FERNET_KEY is missing from .env")
+    raise RuntimeError("FERNET_KEY environment variable is missing")
 
 cipher = Fernet(fernet_key.encode())
 
