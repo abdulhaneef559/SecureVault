@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | SecureVault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🛡️ SecureVault</h1>
+
+        <p style="text-align:center;">
+            Protect your digital world.
+        </p>
+
+        <h2>Create Your Account</h2>
+
+        <p style="text-align:center;">
+            Join SecureVault and manage your passwords securely.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Choose a username"
+                autocomplete="username"
+                required
+            >
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Create a strong password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <button type="submit">Create Account →</button>
+
+        </form>
+
+        <p style="text-align:center; margin-top:25px;">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign In</a>
+        </p>
+
+        <p style="text-align:center; font-size:12px;">
+            🔒 Your account is protected.
+        </p>
+
+    </div>
+
+</body>
+</html>
